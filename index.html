@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- displays site properly based on user's device -->
+
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./assets/images/favicon-32x32.png"
+    />
+
+    <title>
+      Frontend Mentor | Newsletter sign-up form with success message
+    </title>
+
+    <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+    <style>
+      @font-face {
+        font-family: "RobotoBold";
+        src: url("assets/fonts/Roboto-Bold.ttf") format("truetype");
+        font-weight: bold;
+        font-style: normal;
+      }
+      @font-face {
+        font-family: "RobotoRegular";
+        src: url("assets/fonts/Roboto-Regular.ttf") format("truetype");
+        font-weight: normal;
+        font-style: normal;
+      }
+
+      @font-face {
+        font-family: "RobotoBold";
+        src: url("assets/fonts/Roboto-Bold.ttf") format("truetype");
+        font-weight: bold;
+        font-style: normal;
+      }
+
+      @font-face {
+        font-family: "RobotoRegular";
+        src: url("assets/fonts/Roboto-Regular.ttf") format("truetype");
+        font-weight: normal;
+        font-style: normal;
+      }
+
+      .font-RobotoBold {
+        font-family: "RobotoBold", sans-serif;
+        font-weight: bold;
+      }
+
+      .font-RobotoRegular {
+        font-family: "RobotoRegular", sans-serif;
+        font-weight: normal;
+      }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <body>
+    <main class="min-h-screen flex items-center justify-center bg-slate-700">
+      <section
+        id="card"
+        class="md:p-10 lg:p-8 grid lg:grid-cols-2 grid-cols-1 bg-white lg:rounded-2xl lg:gap-16 gap-10"
+      >
+        <!--Tablet: image section -->
+        <div class="hidden md:block lg:hidden">
+          <img
+            src="assets/images/illustration-sign-up-tablet.svg"
+            class="w-full h-full object-cover"
+          />
+        </div>
+        <!--Phone: image section -->
+        <div class="md:hidden">
+          <img
+            src="assets/images/illustration-sign-up-mobile.svg"
+            class="w-full h-full object-cover"
+          />
+        </div>
+
+        <!-- content section -->
+        <div
+          class="flex justify-center flex-col gap-8 w-full lg:max-w-[376px] px-6 md:px-0"
+        >
+          <!-- title section -->
+          <h1 class="text-slate-800 md:text-[56px] text-[40px] font-RobotoBold">
+            Stay Updated!
+          </h1>
+
+          <!-- description section -->
+          <p
+            class="text-slate-800 font-RobotoRegular text-[16px] leading-[1.5]"
+          >
+            Join 60,000+ product managers receiving monthly updates on:
+          </p>
+
+          <!-- container section -->
+          <ul
+            class="flex flex-col gap-2 text-slate-800 font-RobotoRegular text-[16px] leading-[1.5]"
+          >
+            <li class="flex items-center gap-4">
+              <img src="assets/images/icon-list.svg" alt="" />
+              <span>Product discovery and building what matters</span>
+            </li>
+            <li class="flex items-center gap-4">
+              <img src="assets/images/icon-list.svg" alt="" />
+              <span>Measuring to ensure updates are a success</span>
+            </li>
+            <li class="flex items-center gap-4">
+              <img src="assets/images/icon-list.svg" alt="" />
+              <span>And much more!</span>
+            </li>
+          </ul>
+
+          <!-- form section -->
+          <form>
+            <div class="flex justify-between">
+              <label
+                for="email"
+                class="mb-2 text-slate-800 text-[12px] leading-[1.5] font-RobotoBold"
+                >Email address</label
+              >
+              <div
+                id="error-message"
+                class="hidden text-[#FF6155] font-RobotoBold text-[12px] leading-[1.5]"
+              >
+                Valid email required
+              </div>
+            </div>
+            <input
+              type="text"
+              id="email"
+              placeholder="email@company.com"
+              class="px-6 py-4 w-full rounded-lg border border-gray-500 mb-6"
+            />
+
+            <button
+              class="cursor-pointer w-full px-2 py-4 md:px-[71px] md:py-[14px] text-white font-RobotoBold text-[16px] leading-[1.5] rounded-lg bg-slate-800 hover:bg-linear-to-r from-[#FF6A3A] to-[#FF527B]"
+            >
+              Subscribe to monthly newsletter
+            </button>
+          </form>
+        </div>
+
+        <!--Desktop: image section -->
+        <div class="hidden lg:block">
+          <img src="assets/images/illustration-sign-up-desktop.svg" alt="" />
+        </div>
+      </section>
+
+      <section
+        id="card-success"
+        class="hidden md:rounded-4xl md:p-16 px-6 pt-50 pb-18 flex flex-col bg-white gap-8 md:max-w-[504px] md:max-h-[520px] h-screen rounded-none"
+      >
+        <div class="">
+          <img src="assets/images/icon-success.svg" alt="" />
+        </div>
+        <div
+          class="text-slate-800 font-RobotoBold lg:text-[56px] text-[40px] leading-[1.0]"
+        >
+          Thanks for subscribing!
+        </div>
+        <div
+          class="text-slate-800 font-RobotoRegular text-[16px] leading-[1.5]"
+        >
+          A confirmation email has been sent to
+          <span class="font-RobotoBold" id="user-email"></span>. Please open it
+          and click the button inside to confirm your subscription.
+        </div>
+
+        <button
+          id="dismiss-message"
+          class="mt-auto md:mt-0 cursor-pointer bg-slate-800 text-white font-RobotoBold text-[16px] leading-[1.5] rounded-lg px-4 py-4 hover:bg-gradient-to-r hover:from-[#FF6A3A] hover:to-[#FF527B] hover:shadow-[0_8px_16px_0_#FF527B]"
+        >
+          Dismiss Message
+        </button>
+      </section>
+    </main>
+  </body>
+
+  <script>
+    const card = document.getElementById("card");
+    const cardSuccess = document.getElementById("card-success");
+    const emailInput = document.getElementById("email");
+    const errorMessage = document.getElementById("error-message");
+    const dismissMessage = document.getElementById("dismiss-message");
+    const userEmail = document.getElementById("user-email");
+    const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+    const showError = () => {
+      if (
+        !emailInput.checkValidity() ||
+        emailInput.value === "" ||
+        !emailPattern.test(emailInput.value)
+      ) {
+        errorMessage.classList.remove("hidden");
+        emailInput.classList.add(
+          "border-red-500",
+          "bg-red-100",
+          "text-red-500"
+        );
+      } else {
+        errorMessage.classList.add("hidden");
+      }
+    };
+
+    const clearError = () => {
+      if (emailInput.checkValidity() || emailPattern.test(emailInput.value)) {
+        emailInput.classList.remove(
+          "border-red-500",
+          "bg-red-100",
+          "text-red-500"
+        );
+        errorMessage.classList.add("hidden");
+      }
+    };
+
+    const form = document.querySelector("form");
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const value = emailInput.value.trim();
+
+      if (!value || !emailPattern.test(value)) {
+        showError();
+        emaiInput.focus();
+        return;
+      }
+
+      // valid email, clear error
+      clearError();
+      userEmail.textContent = value;
+
+      card.classList.add("hidden");
+      cardSuccess.classList.remove("hidden");
+
+      form.reset(); // Clear the form after successful submission
+    });
+
+    // Clear error when user fix input
+    emailInput.addEventListener("input", () => {
+      const val = emailInput.value.trim();
+      if (val && emailPattern.test(val)) {
+        clearError();
+      } else {
+        showError();
+      }
+    });
+
+    // Dismiss success message go back to form
+    if (dismissMessage) {
+      dismissMessage.addEventListener("click", () => {
+        cardSuccess.classList.add("hidden");
+        card.classList.remove("hidden");
+        form.reset(); // Reset the form when dismissing the success message
+        clearError(); // Clear any error messages
+        emailInput.focus(); // Focus back on the email input
+      });
+    }
+  </script>
+</html>
